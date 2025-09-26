@@ -1,0 +1,123 @@
+---
+---
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Smooth scroll con efectos parallax
+    let ticking = false;
+
+    function updateParallax() {
+      const scrolled = window.pageYOffset;
+      const rate = scrolled * -0.5;
+      
+      const cosmicBg = document.getElementById('cosmic-bg');
+      const stars = document.getElementById('stars');
+      const nebula = document.getElementById('nebula');
+      
+      if (cosmicBg) {
+        cosmicBg.style.transform = `translateY(${rate * 0.3}px)`;
+      }
+      
+      if (stars) {
+        stars.style.transform = `translateY(${rate * 0.5}px)`;
+      }
+      
+      if (nebula) {
+        nebula.style.transform = `translateY(${rate * 0.2}px)`;
+      }
+      
+      ticking = false;
+    }
+
+    function requestTick() {
+      if (!ticking) {
+        requestAnimationFrame(updateParallax);
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestTick);
+
+    // Navegación suave mejorada
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const href = (e.currentTarget as HTMLAnchorElement).getAttribute('href');
+        if (href) {
+          const target = document.querySelector(href);
+          if (target) {
+            const offsetTop = (target as HTMLElement).offsetTop - 80;
+            window.scrollTo({
+              top: offsetTop,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+
+    // Efecto de cursor espacial
+    const cursor = document.createElement('div');
+    cursor.className = 'cosmic-cursor';
+    document.body.appendChild(cursor);
+
+    const cursorFollower = document.createElement('div');
+    cursorFollower.className = 'cosmic-cursor-follower';
+    document.body.appendChild(cursorFollower);
+
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      cursorX += (mouseX - cursorX) * 0.1;
+      cursorY += (mouseY - cursorY) * 0.1;
+      
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+      
+      cursorFollower.style.left = cursorX + 'px';
+      cursorFollower.style.top = cursorY + 'px';
+      
+      requestAnimationFrame(animateCursor);
+    }
+    
+    animateCursor();
+  });
+</script>
+
+<style is:global>
+  .cosmic-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, var(--glow-blue), transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+
+  .cosmic-cursor-follower {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba(0, 212, 255, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+  }
+
+  @media (max-width: 768px) {
+    .cosmic-cursor,
+    .cosmic-cursor-follower {
+      display: none;
+    }
+  }
+</style>

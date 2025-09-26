@@ -1,0 +1,376 @@
+---
+---
+
+<section id="inicio" class="hero-section">
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="profile-section">
+        <div class="profile-image-container">
+          <div class="cosmic-ring"></div>
+          <img src="https://i.postimg.cc/BZdjwvcm/Imagen-de-Whats-App-2024-11-02-a-las-13-10-51-5e74c83c.jpg" 
+               alt="Foto de perfil" 
+               class="profile-image" 
+               id="profile-img" />
+        </div>
+        <div class="hero-text">
+          <h1 class="hero-title">
+            <span class="typing-text" id="typing-text"></span>
+            <span class="cursor">|</span>
+          </h1>
+          <p class="hero-subtitle">
+            Desarrollador Full Stack especializado en crear experiencias digitales extraordinarias
+          </p>
+          <div class="hero-buttons">
+            <button class="cosmic-button primary-btn">Ver Proyectos</button>
+            <button class="cosmic-button secondary-btn">Contacto</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="about-me">
+        <h3>Sobre mí</h3>
+        <p>
+          Soy un desarrollador apasionado por la tecnología y la innovación. Con experiencia en desarrollo 
+          full-stack, me especializo en crear soluciones digitales que combinan funcionalidad robusta con 
+          diseños excepcionales. Mi enfoque se centra en escribir código limpio, escalable y en estar 
+          siempre actualizado con las últimas tendencias tecnológicas.
+        </p>
+        <p>
+          Mi experiencia abarca desde el desarrollo backend con Java y Spring Boot, hasta la creación de 
+          interfaces modernas con HTML, CSS y JavaScript. Trabajo con bases de datos como MySQL y SQL Server, 
+          y utilizo herramientas como Firebase para aplicaciones en tiempo real y Postman para testing de APIs.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    min-height: 100vh;
+    padding-top: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 1rem 1rem;
+    position: relative;
+  }
+
+  .hero-container {
+    max-width: 1200px;
+    width: 100%;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile-image-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: float-in 2s ease-out;
+    margin-bottom: 1rem;
+  }
+
+  .cosmic-ring {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 2px solid var(--glow-blue);
+    border-radius: 50%;
+    animation: cosmic-rotate 20s linear infinite;
+    box-shadow: 
+      0 0 20px var(--glow-blue),
+      inset 0 0 20px rgba(0, 212, 255, 0.1);
+  }
+
+  .cosmic-ring::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: var(--cosmic-gold);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 15px var(--cosmic-gold);
+  }
+
+  .profile-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+      0 0 30px rgba(0, 212, 255, 0.5),
+      inset 0 0 30px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: profile-reveal 2s ease-out 0.5s forwards;
+  }
+
+  .hero-text {
+    opacity: 0;
+    animation: text-slide-in 2s ease-out 1s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(45deg, var(--cosmic-gold), var(--glow-blue), var(--plasma-pink));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 3s ease-in-out infinite;
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .typing-text {
+    display: inline-block;
+  }
+
+  .cursor {
+    animation: cursor-blink 1s infinite;
+    color: var(--cosmic-gold);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .about-me {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    text-align: left;
+    opacity: 0;
+    animation: about-slide-in 2s ease-out 1.5s forwards;
+  }
+
+  .about-me h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cosmic-gold);
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem;
+  }
+
+  .about-me p {
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .about-me p:last-child {
+    margin-bottom: 0;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: center;
+  }
+
+  .primary-btn {
+    background: linear-gradient(45deg, var(--stellar-cyan), var(--glow-blue));
+  }
+
+  .secondary-btn {
+    background: linear-gradient(45deg, var(--plasma-pink), var(--cosmic-gold));
+  }
+
+  @keyframes float-in {
+    0% { opacity: 0; transform: translateY(-50px) scale(0.8); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes profile-reveal {
+    0% { opacity: 0; transform: scale(0.8) rotateY(180deg); }
+    100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+  }
+
+  @keyframes text-slide-in {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes about-slide-in {
+    0% { opacity: 0; transform: translateX(50px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes cosmic-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes cursor-blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-content {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 1.5rem;
+    }
+    
+    .hero-section {
+      padding-top: 80px;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+    
+    .cosmic-ring {
+      width: 180px;
+      height: 180px;
+    }
+    
+    .profile-image {
+      width: 150px;
+      height: 150px;
+    }
+    
+    .hero-title {
+      font-size: 1.5rem;
+      min-height: 2rem;
+    }
+    
+    .hero-subtitle {
+      font-size: 0.9rem;
+    }
+    
+    .hero-buttons {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .about-me {
+      padding: 1rem;
+    }
+    
+    .about-me h3 {
+      font-size: 1.1rem;
+    }
+    
+    .about-me p {
+      font-size: 0.85rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .hero-section {
+      padding-top: 70px;
+    }
+    
+    .cosmic-ring {
+      width: 160px;
+      height: 160px;
+    }
+    
+    .profile-image {
+      width: 130px;
+      height: 130px;
+    }
+    
+    .hero-title {
+      font-size: 1.3rem;
+    }
+    
+    .hero-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const typingText = document.getElementById('typing-text');
+    const texts = [
+      '¡Hola! Soy Einer Chavez',
+      'Desarrollador Full Stack',
+      'Creador de Experiencias',
+      'Explorador Digital'
+    ];
+    
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    
+    function typeText() {
+      const currentText = texts[textIndex];
+      
+      if (!typingText) return;
+
+      if (isDeleting) {
+        typingText.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingText.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+      
+      let typeSpeed = isDeleting ? 100 : 150;
+      
+      if (!isDeleting && charIndex === currentText.length) {
+        typeSpeed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        typeSpeed = 500;
+      }
+      
+      setTimeout(typeText, typeSpeed);
+    }
+    
+    typeText();
+    
+    // Smooth scroll for navigation
+    document.querySelectorAll('.nav-link, .cosmic-button').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  });
+</script>

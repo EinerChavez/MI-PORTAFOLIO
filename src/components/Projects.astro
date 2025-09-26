@@ -1,0 +1,348 @@
+---
+---
+
+<section id="proyectos" class="projects-section">
+  <div class="projects-container">
+    <h2 class="section-title glow-text">Proyectos Destacados</h2>
+    
+    <div class="projects-grid">
+      <div class="project-card" data-project="1">
+        <div class="project-image">
+          <img src="https://images.pexels.com/photos/1181472/pexels-photo-1181472.jpeg?auto=compress&cs=tinysrgb&w=600" 
+               alt="Sistema de Gestión" />
+          <div class="project-overlay">
+            <div class="project-links">
+              <button class="project-btn demo-btn">Demo</button>
+              <button class="project-btn code-btn">Código</button>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">Sistema de Gestión Empresarial</h3>
+          <p class="project-description">
+            Aplicación full-stack para gestión empresarial con Spring Boot, MySQL y interfaz moderna.
+          </p>
+          <div class="project-tech">
+            <span class="tech-tag">Java</span>
+            <span class="tech-tag">Spring Boot</span>
+            <span class="tech-tag">MySQL</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="project-card" data-project="2">
+        <div class="project-image">
+          <img src="https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg?auto=compress&cs=tinysrgb&w=600" 
+               alt="App Firebase" />
+          <div class="project-overlay">
+            <div class="project-links">
+              <button class="project-btn demo-btn">Demo</button>
+              <button class="project-btn code-btn">Código</button>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">App Web con Firebase</h3>
+          <p class="project-description">
+            Aplicación web con autenticación y base de datos en tiempo real usando Firebase.
+          </p>
+          <div class="project-tech">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">Firebase</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="project-card" data-project="3">
+        <div class="project-image">
+          <img src="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=600" 
+               alt="API REST" />
+          <div class="project-overlay">
+            <div class="project-links">
+              <button class="project-btn demo-btn">Demo</button>
+              <button class="project-btn code-btn">Código</button>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">API REST Completa</h3>
+          <p class="project-description">
+            API robusta con documentación completa usando Spring Boot y SQL Server.
+          </p>
+          <div class="project-tech">
+            <span class="tech-tag">Java</span>
+            <span class="tech-tag">Spring Boot</span>
+            <span class="tech-tag">SQL Server</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" data-project="4">
+        <div class="project-image">
+          <img src="https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=600" 
+               alt="Dashboard Analytics" />
+          <div class="project-overlay">
+            <div class="project-links">
+              <button class="project-btn demo-btn">Demo</button>
+              <button class="project-btn code-btn">Código</button>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <h3 class="project-title">Dashboard de Analytics</h3>
+          <p class="project-description">
+            Panel de control interactivo con gráficos en tiempo real y métricas avanzadas.
+          </p>
+          <div class="project-tech">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-section {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    padding: 3rem 1rem;
+  }
+
+  .projects-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--plasma-pink);
+  }
+  
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 0 auto;
+  }
+
+  .project-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    transition: all 0.5s ease;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: project-reveal 1s ease-out forwards;
+  }
+
+  .project-card:nth-child(1) { animation-delay: 0.2s; }
+  .project-card:nth-child(2) { animation-delay: 0.4s; }
+  .project-card:nth-child(3) { animation-delay: 0.6s; }
+  .project-card:nth-child(4) { animation-delay: 0.8s; }
+
+  .project-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 212, 255, 0.3);
+  }
+
+  .project-image {
+    position: relative;
+    overflow: hidden;
+    height: 140px;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s ease;
+  }
+
+  .project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0, 212, 255, 0.8), rgba(255, 107, 157, 0.8));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  .project-card:hover .project-overlay {
+    opacity: 1;
+  }
+
+  .project-card:hover .project-image img {
+    transform: scale(1.1);
+  }
+  
+  .project-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .project-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+  
+  .demo-btn:hover {
+    background: var(--aurora-green);
+    border-color: var(--aurora-green);
+    transform: scale(1.05);
+  }
+  
+  .code-btn:hover {
+    background: var(--cosmic-gold);
+    border-color: var(--cosmic-gold);
+    color: var(--cosmic-purple);
+    transform: scale(1.05);
+  }
+
+  .project-info {
+    padding: 1rem;
+  }
+
+  .project-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--aurora-green);
+  }
+
+  .project-description {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.6rem;
+    line-height: 1.4;
+    font-size: 0.85rem;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+  }
+
+  .tech-tag {
+    background: linear-gradient(45deg, var(--stellar-cyan), var(--nebula-blue));
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  @keyframes project-reveal {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 800px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .projects-section {
+      padding: 2rem 0.5rem;
+    }
+    
+    .projects-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      max-width: 350px;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .project-links {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .project-btn {
+      padding: 0.5rem 1rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .section-title {
+      font-size: 1.8rem;
+    }
+    
+    .projects-grid {
+      max-width: 300px;
+    }
+
+    .project-info {
+      padding: 0.8rem;
+    }
+    
+    .project-title {
+      font-size: 0.9rem;
+    }
+    
+    .project-description {
+      font-size: 0.8rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          (entry.target as HTMLElement).style.animationPlayState = 'running';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      observer.observe(card);
+    });
+  });
+</script>
